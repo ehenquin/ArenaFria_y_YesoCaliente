@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arena Fría y Yeso Caliente</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+/* PORTADA */
+.hero {
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.hero h1 {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    color: #b91c1c;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+/* CONTENIDO */
+.container {
+    padding: 30px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+
+
+
+
+
+.presentation {
+    white-space: pre-line;
+    background: rgba(255,255,255,0.03);
+    padding: 25px;
+    border-radius: 12px;
+
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 17.5px;
+    line-height: 1.9;
+
+    letter-spacing: 0.3px;
+
+    border-left: 3px solid #b91c1c;
+
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+/* Separadores (líneas ---) */
+.presentation hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #b91c1c, transparent);
+    margin: 20px 0;
+}
+
+/* Primera línea (introducción) */
+.presentation::first-line {
+    color: #fca5a5;
+    font-weight: 500;
+}
+
+/* Emojis más suaves */
+.presentation span {
+    filter: brightness(0.9);
+}
+
+/* Efecto leve de respiración */
+.presentation {
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* BOTONES */
+
+
+
+.btn {
+    display: block;
+    text-align: center;
+    padding: 16px;
+
+    border-radius: 40px;
+    margin-top: 30px;
+
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    background: linear-gradient(90deg, #dc2626, #7f1d1d);
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+
+    transition: all 0.25s ease;
+}
+
+/* hover (cuando pasa el mouse) */
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.7);
+}
+
+/* efecto leve constante */
+.btn {
+    animation: glow 2.5s infinite ease-in-out;
+}
+
+@keyframes glow {
+    0%   { box-shadow: 0 0 15px rgba(220, 38, 38, 0.3); }
+    50%  { box-shadow: 0 0 25px rgba(220, 38, 38, 0.7); }
+    100% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.3); }
+}
+
+
+
+
+
+
+
+
+
+/* FORM */
+.section {
+    margin-top: 40px;
+}
+
+h3 {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 5px;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(90deg, #b91c1c, #7f1d1d);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+.cover {
+    position: relative;
+    width: 100%;
+    height: 60vh; /* 🔥 clave mobile */
+    max-height: 420px;
+    overflow: hidden;
+
+    background: radial-gradient(circle, #020617 40%, #000000 100%);
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 🔥 cambio clave */
+
+    background: #020617;   /* relleno oscuro elegante */
+    filter: brightness(0.6) contrast(1.1);
+}
+
+/* overlay oscuro para texto */
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), #020617);
+}
+
+/* título encima */
+.overlay {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+}
+
+.overlay h1 {
+    color: #dc2626;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 600px) {
+    .cover {
+        height: 45vh;
+    }
+
+    .overlay h1 {
+        font-size: 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+.presentation hr {
+    border: none;
+    height: 1px;
+    margin: 30px 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(220, 38, 38, 0.9),
+        transparent
+    );
+}
+
+
+</style>
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+<div class="cover">
+    <img src="https://i.postimg.cc/HnCJCVkH/arenafriayyesocaliente.jpg" alt="Portada">
+    <div class="overlay">
+        <h1>ARENA FRÍA Y YESO CALIENTE</h1>
+    </div>
+</div>
+
+
+
+
+
+
+<div class="container">
+
+<div class="presentation">
+
+📝 Escribí esta historia como un thriller de tensión creciente. Una atmósfera cada vez más densa. Personajes que esconden más de lo que muestran. Una espiral donde lo imposible se vuelve inevitable. Si te gustan los relatos que te atrapan en un clima inquietante, te invito a leerlo.
+<hr>
+
+🧶 ¿Qué harías si un simple ovillo de lana te arrastra a una pesadilla? 🧶
+<hr>
+En ARENA FRIA Y YESO CALIENTE, Susanita pedalea con una misión: ganar un desafío de tejido. Pero una caída en una calle sombría la arroja a un mundo donde nada es lo que parece. 
+<hr>
+🚲💥 La arena fría se pega a su piel, el aire huele a secretos, y cada paso la hunde más en una red de traiciones, rituales, mentiras y verdades que queman como yeso caliente.
+🌿 Un jardín que respira. Una casa que te traga.
+🐕 Un perro que no pestañea. Su mirada pesa, calcula, te envuelve. Es más que un guardián: es una advertencia.
+🔔 Una campana que cuenta su propia historia
+👤 Una amiga que explota en furia. ¿Traición o miedo? 
+🗿 Las figuras de yeso acechan desde el jardín. No hablan, pero sus rostros congelados gritan. 
+📖 Este no es solo un cuento. Es una trampa.
+<hr>
+Cada página aprieta el nudo en tu pecho. El olor nauseabundo de una habitación cerrada, el zumbido de una radio que no calla, el calor sofocante de una taza de té que no debiste tomar. ☕ 
+
+Susanita quería tejer. Ahora está atrapada en un conjuro que no entiende, donde la línea entre víctima y cómplice se desvanece.
+<hr>
+💥 ¿Podrás salir de la casa de Irene?
+Leé ARENA FRÍA Y YESO CALIENTE y descubrí un thriller psicológico que te hará dudar de todo. Un relato donde lo cotidiano se quiebra, los secretos se pudren y la realidad se retuerce hasta volverse irreconocible. Perfecto para quienes aman las historias que no te sueltan, que te persiguen incluso después de la última línea.
+
+#Suspenso #ThrillerPsicológico #CuentoQueAtrapa #MisterioOscuro
+<hr>
+
+Si te gusta leer, y si te gustó la historia, tenes que hacer 2 cosas
+
+1) contestarme un pequeño cuestionario LUEGO DE LEERLA, completá el cuestionario de abajo. (eso me ayuda a mejorar)
+2) decirle a una amiga que lo lea, y tambien me conteste el cuestionario
+
+</div>
+
+<a class="btn" href="https://drive.google.com/file/d/1S0VKNAKXphC32f5xSO5Blsd4rZTZ_fGf/view" target="_blank">
+📖 Leer el cuento
+</a>
+
+
+
+
+
+<form id="form">
+
+<!-- ================== EXPERIENCIA ================== -->
+<div class="section">
+<h3>📌 Preguntas Generales sobre la Experiencia de Lectura</h3>
+
+<textarea id="g1" placeholder="¿Cómo te hizo sentir la historia? (Ansiedad, incomodidad, tensión, curiosidad, miedo, etc.)"></textarea>
+
+<textarea id="g2" placeholder="¿Hubo algún momento en el que te perdiste o te desconectaste de la historia?"></textarea>
+
+<textarea id="g3" placeholder="¿Te atrapó desde el principio o te costó entrar en la trama?"></textarea>
+
+<textarea id="g4" placeholder="¿Sentiste que la historia tenía un buen ritmo o hubo partes que se sintieron muy lentas o muy rápidas?"></textarea>
+
+<textarea id="g5" placeholder="¿Cómo describirías la atmósfera de la obra en una palabra o frase?"></textarea>
+
+<button type="button" onclick="sendSection('experiencia')">Enviar esta sección por WhatsApp</button>
+</div>
+
+
+<!-- ================== PERSONAJES ================== -->
+<div class="section">
+<h3>🎭 Preguntas sobre los Personajes</h3>
+
+<textarea id="p1" placeholder="¿Cómo percibiste a Susanita?"></textarea>
+
+<textarea id="p2" placeholder="¿Cómo sentiste a Irene?"></textarea>
+
+<textarea id="p3" placeholder="¿Qué opinás de la relación entre Mari y Susanita?"></textarea>
+
+<textarea id="p4" placeholder="¿Hubo algún personaje que te hubiera gustado conocer más?"></textarea>
+
+<textarea id="p5" placeholder="¿Sentiste que Rufus aportaba a la tensión?"></textarea>
+
+<button type="button" onclick="sendSection('personajes')">Enviar esta sección por WhatsApp</button>
+</div>
+
+
+<!-- ================== SUSPENSO ================== -->
+<div class="section">
+<h3>🔮 Preguntas sobre la Narrativa y el Suspenso</h3>
+
+<textarea id="s1" placeholder="¿Qué parte de la historia te pareció más perturbadora?"></textarea>
+
+<textarea id="s2" placeholder="¿Hubo giros en la trama?"></textarea>
+
+<textarea id="s3" placeholder="¿Te quedó alguna pregunta sin responder?"></textarea>
+
+<textarea id="s4" placeholder="¿La escena de la campana te generó expectativa?"></textarea>
+
+<textarea id="s5" placeholder="¿Cómo describirías la sensación del final?"></textarea>
+
+<button type="button" onclick="sendSection('suspenso')">Enviar esta sección por WhatsApp</button>
+</div>
+
+
+<!-- ================== ESCRITURA ================== -->
+<div class="section">
+<h3>✍️ Preguntas sobre el Estilo y la Escritura</h3>
+
+<textarea id="e1" placeholder="¿La narración era visual y atrapante?"></textarea>
+
+<textarea id="e2" placeholder="¿Los diálogos te parecieron naturales?"></textarea>
+
+<textarea id="e3" placeholder="¿Hubo exceso de descripción?"></textarea>
+
+<textarea id="e4" placeholder="¿Cómo te parecieron las transiciones?"></textarea>
+
+<textarea id="e5" placeholder="Si tuvieras que sugerir un cambio, ¿cuál sería?"></textarea>
+
+<button type="button" onclick="sendSection('escritura')">Enviar esta sección por WhatsApp</button>
+</div>
+
+
+<!-- ================== EXPERIENCIA PERSONAL ================== -->
+<div class="section">
+<h3>✍️ Preguntas sobre tu experiencia personal</h3>
+
+<textarea id="x1" placeholder="¿Qué fue lo que más te impactó?"></textarea>
+
+<textarea id="x2" placeholder="¿Te generó suspenso?"></textarea>
+
+<textarea id="x3" placeholder="Una palabra para describir la historia"></textarea>
+
+<textarea id="x4" placeholder="¿Te gustaría una historia extendida?"></textarea>
+
+<textarea id="x5" placeholder="Casting: actores"></textarea>
+
+<button type="button" onclick="sendSection('personal')">Enviar esta sección por WhatsApp</button>
+</div>
+
+
+<!-- ================== CURIOSIDAD ================== -->
+<div class="section">
+<h3>💬 Curiosidad</h3>
+
+<textarea id="c1" placeholder="¿Qué harías si Irene te invita a su casa?"></textarea>
+
+<textarea id="c2" placeholder="¿Qué tan bien conocés a tus amigos?"></textarea>
+
+<textarea id="c3" placeholder="¿Rufus es normal?"></textarea>
+
+<textarea id="c4" placeholder="¿Qué personaje elegirías en un juego de rol?"></textarea>
+
+<button type="button" onclick="sendSection('curiosidad')">Enviar esta sección por WhatsApp</button>
+</div>
+
+</form>
+
+
+<script>
+function sendSection(tipo){
+
+let texto = "Hola Eduardo, ya leí 'Arena Fría y Yeso Caliente'.\n\n";
+
+if(tipo === "experiencia"){
+    texto += "--- EXPERIENCIA ---\n" +
+    g1.value + "\n" +
+    g2.value + "\n" +
+    g3.value + "\n" +
+    g4.value + "\n" +
+    g5.value;
+}
+
+if(tipo === "personajes"){
+    texto += "--- PERSONAJES ---\n" +
+    p1.value + "\n" +
+    p2.value + "\n" +
+    p3.value + "\n" +
+    p4.value + "\n" +
+    p5.value;
+}
+
+if(tipo === "suspenso"){
+    texto += "--- SUSPENSO ---\n" +
+    s1.value + "\n" +
+    s2.value + "\n" +
+    s3.value + "\n" +
+    s4.value + "\n" +
+    s5.value;
+}
+
+if(tipo === "escritura"){
+    texto += "--- ESCRITURA ---\n" +
+    e1.value + "\n" +
+    e2.value + "\n" +
+    e3.value + "\n" +
+    e4.value + "\n" +
+    e5.value;
+}
+
+if(tipo === "personal"){
+    texto += "--- EXPERIENCIA PERSONAL ---\n" +
+    x1.value + "\n" +
+    x2.value + "\n" +
+    x3.value + "\n" +
+    x4.value + "\n" +
+    x5.value;
+}
+
+if(tipo === "curiosidad"){
+    texto += "--- CURIOSIDAD ---\n" +
+    c1.value + "\n" +
+    c2.value + "\n" +
+    c3.value + "\n" +
+    c4.value;
+}
+
+let url = "https://wa.me/543424307388?text=" + encodeURIComponent(texto);
+window.open(url, "_blank");
+}
+</script>
